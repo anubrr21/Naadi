@@ -1,0 +1,63 @@
+.mark {
+  display: block;
+  overflow: visible;
+}
+
+.halo {
+  stroke: var(--naadi-cyan);
+  stroke-opacity: 0.16;
+  stroke-width: 1;
+}
+
+.tubes {
+  filter: drop-shadow(0 0 6px rgb(63 242 224 / 0.35));
+}
+
+.nodes circle {
+  filter: drop-shadow(0 0 5px currentColor);
+}
+
+.pulse {
+  stroke: var(--naadi-gold);
+  stroke-opacity: 0.55;
+  stroke-width: 1.5;
+  transform-origin: 100px 100px;
+}
+
+.animated .tubes path {
+  stroke-dasharray: 14 10;
+  animation: flow 2.4s linear infinite;
+}
+
+.animated .tubes .loop {
+  stroke-dasharray: 3 9;
+  animation-duration: 5s;
+}
+
+.animated .pulse {
+  animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.7);
+    stroke-opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.2);
+    stroke-opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated .tubes path,
+  .animated .pulse {
+    animation: none;
+  }
+}

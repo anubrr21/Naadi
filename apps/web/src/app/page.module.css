@@ -1,0 +1,121 @@
+.main {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 64px 24px 40px;
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40vw 40vw at 18% 12%, rgb(63 242 224 / 0.12), transparent 70%),
+    radial-gradient(45vw 45vw at 85% 90%, rgb(255 79 163 / 0.1), transparent 70%),
+    radial-gradient(30vw 30vw at 50% 38%, rgb(255 200 87 / 0.07), transparent 70%),
+    radial-gradient(rgb(154 163 184 / 0.09) 1px, transparent 1px) 0 0 / 28px 28px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-top: 8px;
+  font-size: clamp(44px, 8vw, 84px);
+  font-weight: 300;
+  letter-spacing: 0.32em;
+  margin-right: -0.32em;
+  background: linear-gradient(100deg, var(--text) 30%, var(--naadi-gold) 60%, var(--naadi-magenta));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.deva {
+  font-family: var(--font-deva), serif;
+  font-size: 0.42em;
+  letter-spacing: 0;
+  color: var(--naadi-gold);
+  -webkit-text-fill-color: var(--naadi-gold);
+}
+
+.tagline {
+  font-size: clamp(18px, 2.4vw, 24px);
+  font-weight: 300;
+  color: var(--text);
+}
+
+.lede {
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+.roadmap ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 760px;
+  list-style: none;
+}
+
+.roadmap li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.phaseNo {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgb(154 163 184 / 0.12);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+}
+
+.roadmap .current {
+  color: var(--text);
+  border-color: rgb(255 200 87 / 0.6);
+  box-shadow: 0 0 24px rgb(255 200 87 / 0.18);
+}
+
+.current .phaseNo {
+  background: var(--naadi-gold);
+  color: var(--naadi-ink);
+}
+
+.done .phaseNo {
+  background: var(--naadi-cyan);
+  color: var(--naadi-ink);
+}
+
+.footer {
+  max-width: 520px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}

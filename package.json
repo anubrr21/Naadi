@@ -1,0 +1,15 @@
+{
+  "name": "naadi",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev:web": "npm run dev -w web",
+    "lint": "npm run lint -w web",
+    "typecheck": "npm run typecheck -w web",
+    "test": "npm run test -w web",
+    "build": "npm run build -w web"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

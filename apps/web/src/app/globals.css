@@ -1,0 +1,42 @@
+:root {
+  --naadi-ink: #070b18;
+  --naadi-cyan: #3ff2e0;
+  --naadi-gold: #ffc857;
+  --naadi-magenta: #ff4fa3;
+
+  --text: #f4f1e8;
+  --text-dim: #9aa3b8;
+  --glass-bg: rgb(16 22 42 / 0.55);
+  --glass-border: rgb(154 163 184 / 0.16);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--naadi-ink);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgb(255 200 87 / 0.35);
+}

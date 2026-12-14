@@ -1,0 +1,117 @@
+.card {
+  width: min(560px, 100%);
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  text-align: left;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.refresh {
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.refresh:hover {
+  border-color: var(--naadi-cyan);
+  background: rgb(63 242 224 / 0.08);
+}
+
+.refresh:focus-visible {
+  outline: 2px solid var(--naadi-cyan);
+  outline-offset: 2px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--glass-border);
+  font-size: 14px;
+}
+
+.label {
+  color: var(--text);
+}
+
+.detail {
+  color: var(--text-dim);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  text-align: right;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.row .dot {
+  margin-right: 0;
+}
+
+.dotOk {
+  background: var(--naadi-cyan);
+  box-shadow: 0 0 10px var(--naadi-cyan);
+}
+
+.dotDown {
+  background: var(--naadi-magenta);
+  box-shadow: 0 0 10px var(--naadi-magenta);
+}
+
+.dotPending {
+  background: var(--naadi-gold);
+  animation: blink 1s ease-in-out infinite;
+}
+
+.muted,
+.footnote {
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.footnote {
+  margin-top: 10px;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dotPending {
+    animation: none;
+  }
+}
