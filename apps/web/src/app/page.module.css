@@ -119,3 +119,35 @@
   line-height: 1.6;
   color: var(--text-dim);
 }
+
+.enter {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, var(--naadi-cyan), var(--naadi-gold) 55%, var(--naadi-magenta));
+  color: var(--naadi-ink);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: 0 0 40px rgb(255 200 87 / 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.enter:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 60px rgb(255 200 87 / 0.4);
+}
+
+.enter:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.enterHint {
+  font-size: 12px;
+  color: var(--text-dim);
+}

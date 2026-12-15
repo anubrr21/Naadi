@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { NaadiMark } from "@/ui/brand/NaadiMark";
 import { SystemStatus } from "@/ui/status/SystemStatus";
 import styles from "./page.module.css";
@@ -15,7 +16,7 @@ const PHASES = [
   "Launch",
 ] as const;
 
-const CURRENT_PHASE = 0;
+const CURRENT_PHASE = 1;
 
 export default function Home() {
   return (
@@ -35,6 +36,11 @@ export default function Home() {
           A slime mould&apos;s mathematics, run on real data, to grow, test and improve
           India&apos;s transport and lifeline networks.
         </p>
+        <Link href="/explore" className={styles.enter}>
+          Enter NAADI
+          <span aria-hidden="true">→</span>
+        </Link>
+        <p className={styles.enterHint}>Watch it grow over Hyderabad&apos;s real population</p>
       </section>
 
       <nav className={styles.roadmap} aria-label="Build phases">
