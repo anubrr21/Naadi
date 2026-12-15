@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     redis_url: str = "redis://localhost:6379/0"
     cors_origins: list[str] = ["http://localhost:3000"]
     dependency_timeout_s: float = 2.0
+    data_dir: str = "D:/NAADI-data"
 
 
 @lru_cache
