@@ -1,0 +1,91 @@
+.dialog {
+  margin: auto;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  padding: 0;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  background: rgb(12 18 36 / 0.94);
+  color: var(--text);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+}
+
+.dialog::backdrop {
+  background: rgb(3 5 12 / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.content {
+  padding: 20px 22px 22px;
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.header h2 {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--naadi-cyan);
+  outline-offset: 2px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 8px 12px;
+  font-size: 13px;
+}
+
+.fields dt {
+  color: var(--text-dim);
+}
+
+.fields dd {
+  overflow-wrap: anywhere;
+}
+
+.fields a {
+  color: var(--naadi-cyan);
+}
+
+.mono {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+}
+
+.sub {
+  margin: 18px 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.steps {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.55;
+}
