@@ -11,6 +11,12 @@ dependencies = [
   "shapely>=2.0",
   "mapbox-vector-tile>=2.1",
   "pmtiles>=3.4",
+  "geopandas>=1.0",
+  "pyogrio>=0.10",
+  "h3>=4.1",
+  "networkx>=3.4",
+  "osmium>=4.0",
+  "pyarrow>=18",
 ]
 
 [project.optional-dependencies]
