@@ -63,3 +63,37 @@ Status key: ✅ verified · 🟡 done but not yet verified · ⏳ pending
 - River lines without area polygons don't block agents.
 - Browsers give hidden or background tabs few or no animation frames, so frame rates have to
   be measured with the page visible and in front.
+
+## Phase 2 — Data pipeline for all of India (branch `phase-2/india-data`, 2026-12-20)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Downloads with checksums, resumable, recorded in `MANIFEST.json` | ✅ | OSM India 261219 (MD5 checked against Geofabrik), 14 GHS-POP tiles, GHS-UCDB R2024A v1.2, 394 Copernicus GLO-90 tiles, DataMeet boundaries pinned to commit `b3fbbde`, Protomaps India z0–15 (5.4 GB) |
+| Boundaries (country, 36 states and UTs, 2011 districts) | ✅ | All valid after repair; outline and states agree to within 0.3% of area; Aksai Chin and all of J&K and Ladakh included |
+| Population on H3 (res 8, 7, 6) | ✅ | 1,459,096,869 inside India, 0.33% below UN WPP 2024 for mid-2025; identical totals at every resolution; states add up to India |
+| Elevation and slope, national (≈ 280 m) | ✅ | Max 8,510 m; slope tests against known angles |
+| National road and rail graph, degree-2 contracted | ✅ | Road 202,239 nodes / 295,545 edges / 588,636 km, largest piece 98.65%; rail 13,914 / 17,461 / 111,098 km; contraction keeps length exactly |
+| Urban centres (GHS-UCDB + OSM towns), snapped to the graph | ✅ | 1,928 + 2,795 = 4,723 centres, all inside India; 588 flagged off the road graph and reported |
+| National vector tiles (`national.pmtiles`) | ✅ | 61.7 MB, roads, rail and urban centres, zoom 3–12, tippecanoe 2.79.0 in Docker |
+| Validation report | ✅ | `validate_india`: 36 passed, 0 failed |
+| `make data` reproducible | ✅ | `python -m naadi_pipeline.data` ran end to end in about 30 minutes; same counts; 36 checks passed |
+| Pipeline tests | ✅ | 28 pytest tests, ruff, strict mypy |
+
+**Phase 2 acceptance:** ✅ `make data` reproducible, validation passes, national graph
+statistics documented in [docs/data.md](docs/data.md).
+
+### Decisions
+- Boundary: DataMeet's India composite (CC0) for now; to be replaced by Survey of India's
+  Administrative Boundary Database if it can be obtained.
+- Elevation at 90 m for national work; 30 m per city later.
+- Basemap for all of India at street level (zoom 15).
+- India-wide data selection uses the Survey of India–depicted outline, not the datasets' own
+  country fields.
+- Places more than 5 km from the national road graph are flagged rather than snapped silently.
+
+### Known limitations
+- Geofabrik's India extract has no OSM data beyond the line of control, so Gilgit-Baltistan,
+  Pakistan-administered Kashmir and Aksai Chin have population and urban centres but no
+  roads in the graph.
+- District boundaries are from the 2011 Census.
+- Rail length counts parallel tracks separately.
