@@ -78,8 +78,17 @@ outside OneDrive or any other synced folder.
 
 ## Machine requirements
 
-Phase 0 and 1 run on an ordinary laptop. Processing all of India (Phase 2) needs roughly
-60–80 GB of free disk and 16 GB of RAM; exact tested figures will be recorded here.
+Tested on a Ryzen 7 5700U laptop with integrated Radeon graphics and 14 GB of RAM.
+
+| Step | Disk | Time on the tested laptop |
+|---|---|---|
+| Raw India data (OSM, population, urban centres, elevation, boundaries, basemap) | 9.8 GB | Download time depends on the connection |
+| Intermediate files | 0.4 GB | |
+| Processed India data | 0.8 GB | |
+| Full build and validation (`python -m naadi_pipeline.data`, downloads already present) | | About 30 minutes |
+
+Keep the data folder outside OneDrive or any synced folder. See [docs/data.md](docs/data.md)
+for every dataset and step.
 
 ## Data and licences
 
