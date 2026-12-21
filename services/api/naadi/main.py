@@ -7,6 +7,7 @@ from naadi import __version__
 from naadi.config import Settings, get_settings
 from naadi.health import HealthReport, build_report
 from naadi.layers import router as layers_router
+from naadi.science_routes import router as science_router
 
 app = FastAPI(title="NAADI API", version=__version__)
 
@@ -19,6 +20,7 @@ app.add_middleware(
 )
 
 app.include_router(layers_router)
+app.include_router(science_router)
 
 
 @app.get("/api/health", response_model=HealthReport)
