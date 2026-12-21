@@ -50,6 +50,20 @@ services:
       timeout: 5s
       retries: 10
 
+  worker:
+    build:
+      context: ../services/api
+    command: ["python", "-m", "naadi.worker"]
+    environment:
+      DATABASE_URL: postgresql://naadi:naadi@postgis:5432/naadi
+      REDIS_URL: redis://redis:6379/0
+      DATA_DIR: /data
+    volumes:
+      - ${NAADI_DATA_DIR:-D:/NAADI-data}:/data:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+
   web:
     build:
       context: ..

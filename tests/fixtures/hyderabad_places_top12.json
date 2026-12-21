@@ -1,0 +1,77 @@
+{
+ "source": "NAADI Hyderabad build: OpenStreetMap places (ODbL) with GHS-POP R2023A 2025 Voronoi populations (European Union)",
+ "places": [
+  {
+   "name": "Qutubullapur",
+   "lon": 78.458916,
+   "lat": 17.504711,
+   "population": 203403
+  },
+  {
+   "name": "Gajularamaram",
+   "lon": 78.420008,
+   "lat": 17.527174,
+   "population": 153135
+  },
+  {
+   "name": "Sitaphalmandi",
+   "lon": 78.517426,
+   "lat": 17.42973,
+   "population": 152853
+  },
+  {
+   "name": "Jagadgirigutta",
+   "lon": 78.426075,
+   "lat": 17.50204,
+   "population": 151081
+  },
+  {
+   "name": "Gunrock Enclave",
+   "lon": 78.496429,
+   "lat": 17.457473,
+   "population": 145252
+  },
+  {
+   "name": "Vanasthalipuram",
+   "lon": 78.56828,
+   "lat": 17.33032,
+   "population": 138731
+  },
+  {
+   "name": "Malkajgiri",
+   "lon": 78.536898,
+   "lat": 17.451174,
+   "population": 121288
+  },
+  {
+   "name": "Jeedimetla Village",
+   "lon": 78.478657,
+   "lat": 17.509653,
+   "population": 119869
+  },
+  {
+   "name": "Karvan",
+   "lon": 78.449673,
+   "lat": 17.369106,
+   "population": 117259
+  },
+  {
+   "name": "Chaitanyapuri",
+   "lon": 78.536265,
+   "lat": 17.373018,
+   "population": 116788
+  },
+  {
+   "name": "Saroor Nagar",
+   "lon": 78.531893,
+   "lat": 17.356404,
+   "population": 108998
+  },
+  {
+   "name": "Saidabad",
+   "lon": 78.514797,
+   "lat": 17.359532,
+   "population": 108852
+  }
+ ]
+}

@@ -97,3 +97,33 @@ statistics documented in [docs/data.md](docs/data.md).
   roads in the graph.
 - District boundaries are from the 2011 Census.
 - Rail length counts parallel tracks separately.
+
+## Phase 3 — Science engine (branch `phase-3/science-engine`, 2026-12-20)
+
+| Item | Status | Evidence |
+|---|---|---|
+| Gravity and radiation demand models (Simini 2012) | ✅ | 8 tests, including the radiation row-sum identity on 60 random inputs |
+| Tero adaptive network: single, random-pairs and demand modes; linear, power and sigmoid responses; direct and AMG-preconditioned solves | ✅ | 10 tests, including convergence to the shortest path (Bonifaci 2012) on a maze and 25 random graphs, and flux conservation |
+| Delaunay candidate links with slope-based terrain cost | ✅ | Contain the Euclidean MST; flat and steep costs checked |
+| Metrics: total length, global efficiency, fault tolerance, detour index, algebraic connectivity, edge betweenness, bridges and articulation points | ✅ | Against closed forms, hand calculations and NetworkX |
+| Baselines: MST, Steiner (KMB and Mehlhorn) | ✅ | Against NetworkX and the 2× bound on random graphs |
+| Background jobs with progress: Redis queue, worker, cache by input hash, SSE events | ✅ | 13 API tests with real Hyderabad places, including caching, progress stream, failures and rate limits |
+| API: `POST /api/tero/run`, `GET /api/jobs/{id}`, `GET /api/jobs/{id}/events`, `POST /api/metrics` | ✅ | Pydantic validation, size limits, `provenance` and `assumptions` in every result |
+| Reproduction of Tero et al. (2010), Tokyo area | ✅ | [docs/validation.md](docs/validation.md): qualitative agreement on loops and the cost–fault-tolerance trade-off; documented disagreement on cost and efficiency against today's full OSM rail network |
+| API tests | ✅ | 62 pytest tests, ruff, strict mypy |
+
+**Phase 3 acceptance:** ✅ all model unit tests pass; published-result reproduction
+documented, including where it doesn't agree.
+
+### Decisions
+- Models live in the API package (`services/api/naadi/models`) so the worker and the API
+  share them.
+- Jobs use a small Redis queue and a separate worker process rather than a framework, so
+  the same code runs on Windows and in Docker.
+- In the random modes, convergence is judged on a moving average of the conductivities.
+- In the Kanto reproduction, links touching the coastline cost three times their length
+  instead of being removed, and rail pieces within 400 m are joined as station transfers.
+
+### Known limitations
+- Candidate links don't yet carry water or protected-area penalties.
+- The Tero reproduction can't use the paper's exact city set, rail map or terrain.

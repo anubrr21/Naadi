@@ -1,6 +1,7 @@
 PYTHON ?= pipeline/.venv/bin/python
 NAADI_DATA_DIR ?= $(HOME)/NAADI-data
 PMTILES ?= pmtiles
+API_PYTHON ?= .venv/bin/python
 
 .PHONY: data download build validate
 
@@ -19,3 +20,9 @@ build:
 
 validate:
 	$(PYTHON) -m naadi_pipeline.validate_india --data-dir $(NAADI_DATA_DIR)
+
+.PHONY: validation
+validation:
+	$(PYTHON) -m naadi_pipeline.download_validation --data-dir $(NAADI_DATA_DIR)
+	$(PYTHON) -m naadi_pipeline.prepare_kanto --data-dir $(NAADI_DATA_DIR)
+	cd services/api && $(API_PYTHON) -m naadi.validation.tero_kanto --data-dir $(NAADI_DATA_DIR)
