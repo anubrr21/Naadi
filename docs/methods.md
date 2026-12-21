@@ -73,6 +73,91 @@ marked as partial.
 
 ## Agent count
 
-The engine adjusts the number of active agents to keep the GPU's time per frame near 12 ms.
-Every second it compares the median frame time with that budget: more than 15% over cuts
-agents by 20%, and more than 20% under adds 20%.
+The engine adjusts the number of active agents from the time between drawn frames. Once a
+second it takes the median interval: if it's slower than 48 fps, agents are cut in proportion
+to the overshoot (at least 20%, at most 75%); if frames keep pace with the display's refresh
+rate, agents are added by 10%. A count that proved too slow becomes a ceiling for 10 seconds,
+and gaps longer than 250 ms (a hidden tab) are ignored.
+
+## Demand
+
+### Gravity model
+
+```
+T_ij = k · P_i^α · P_j^β / d_ij^γ        (i ≠ j)
+```
+
+Defaults α = β = 1, γ = 2. `k` is 1, or chosen so the trips add up to a requested total.
+
+### Radiation model
+
+**Reference:** Simini, González, Maritan & Barabási (2012). A universal model for mobility
+and migration patterns. *Nature* 484, 96–100.
+
+```
+T_ij = T_i · m_i n_j / ((m_i + s_ij)(m_i + n_j + s_ij))
+```
+
+`m_i` and `n_j` are the populations of the origin and destination, `s_ij` is the population of
+every other place strictly closer to `i` than `j` is (places at exactly the same distance as
+`j` aren't counted), and `T_i` defaults to `m_i`. It has no tunable parameters. For a finite
+set of places, each row adds up to `T_i (1 − m_i / M)`, where `M` is the total population;
+the tests check this on random inputs.
+
+## Adaptive flow network (Tero model)
+
+**References:** Tero, Kobayashi & Nakagaki (2007), *J. Theor. Biol.* 244, 553–564; Tero et
+al. (2010), *Science* 327, 439–442; Bonifaci, Mehlhorn & Varma (2012), *J. Theor. Biol.* 309,
+121–133.
+
+Every edge has a length `L_ij` (kilometres) and a conductivity `D_ij`, starting at 1. Each step:
+
+1. **Inject flux.** `+I₀` enters at a source and `−I₀` leaves at the sinks.
+   - *single:* a fixed source and sink.
+   - *pairs:* a random pair of terminals each step (Tero 2010).
+   - *demand:* an origin drawn in proportion to its total demand, with `I₀` leaving at the
+     other terminals in proportion to the demand matrix row (gravity or radiation).
+2. **Solve Kirchhoff's law** `Σ_j (D_ij / L_ij)(p_i − p_j) = b_i`, a sparse weighted graph
+   Laplacian system with one node grounded. Graphs up to 5,000 nodes use a direct sparse
+   solver; larger ones use conjugate gradients preconditioned with smoothed-aggregation
+   algebraic multigrid (PyAMG).
+3. **Flux** `Q_ij = (D_ij / L_ij)(p_i − p_j)`.
+4. **Adapt** with an explicit Euler step: `D ← max(0, D + Δt (f(|Q|) − γ D))`, where `f` is
+   linear `|Q|` (Tero 2007), a power `|Q|^μ`, or the sigmoid `|Q|^μ / (1 + |Q|^μ)` (Tero
+   2010). `Δt · γ` must be below 1.
+
+Conductivities below 10⁻¹² are floored for the solve so the system stays non-singular. In the
+random modes `D` keeps fluctuating, so convergence is judged on an exponential moving average
+(weight 0.05). The run stops when its largest relative change falls below the tolerance, or
+after the step limit. An edge is kept when its averaged conductivity exceeds a threshold
+(default 10⁻³) times the largest.
+
+Defaults: sigmoid response, μ = 1.8, γ = 1, I₀ = 2, Δt = 0.05, 2,000 steps.
+
+**Shortest path.** With one fixed source and sink and the linear response, Bonifaci et al.
+proved the dynamics converge to the shortest path. The tests check this on a hand-built maze
+and on 25 random graphs with a unique shortest path.
+
+## Candidate links
+
+The Delaunay triangulation of the places (computed in a local equirectangular projection)
+gives candidate links; it always contains the Euclidean minimum spanning tree, which the
+tests check. A link's cost is its great-circle length times the mean of `1 + w · tan(slope)`
+sampled every kilometre along it (default `w = 10`). Water and protected-area penalties aren't
+applied yet.
+
+## Network metrics
+
+| Metric | Definition | Reference |
+|---|---|---|
+| Total length | Sum of edge lengths | |
+| Global efficiency | `1 / (k(k−1)) Σ 1/d_ij` over the terminals, with network distances | Latora & Marchiori (2001), *PRL* 87, 198701 |
+| Fault tolerance | Share of network length whose single failure cuts no terminal off from another (a length-weighted version of Tero et al. 2010's measure; a count-weighted version is available) | Tero et al. (2010) |
+| Detour index | Mean of network distance / great-circle distance over terminal pairs, weighted by `P_i P_j` when populations are given | |
+| Algebraic connectivity | Second-smallest eigenvalue of the Laplacian over the nodes the network uses | Fiedler (1973) |
+| Edge betweenness | Brandes' algorithm via NetworkX, optionally sampled | Brandes (2001) |
+| Bridges and articulation points | Tarjan's algorithm via NetworkX | Tarjan (1974) |
+
+Baselines over the same candidate links and terminals: the minimum spanning tree (Kruskal,
+via SciPy) and Steiner trees by Kou, Markowsky & Berman (1981) and Mehlhorn (1988), both
+2-approximations.
